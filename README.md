@@ -24,7 +24,7 @@ Pick a format for each of the two panes, press the button in the middle, and the
 ## 2. Supported OS
 
 - Windows 10/11
-- macOS 10.15+
+- macOS 13+
 - Linux (Debian / RHEL families)
 
 Note: This project does not sign Windows builds. If SmartScreen warns you, choose "More info" → "Run anyway".

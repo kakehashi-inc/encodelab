@@ -79,8 +79,6 @@ app.whenReady().then(async () => {
 
     // アプリ情報取得とウィンドウ制御のIPC
     ipcMain.handle('app:getInfo', async () => {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
-        const pkg = require('../../package.json');
         const settings = loadSettings();
         const osTheme: ResolvedTheme = nativeTheme.shouldUseDarkColors ? 'dark' : 'light';
         const osLanguage: ResolvedLanguage = app.getLocale().startsWith('ja') ? 'ja' : 'en';
@@ -89,8 +87,8 @@ app.whenReady().then(async () => {
         // 保存済みの theme が 'light' / 'dark' なら nativeTheme にも反映してネイティブ UI を揃える
         nativeTheme.themeSource = theme;
         return {
-            name: app.getName() || pkg.name || 'Default App',
-            version: pkg.version || app.getVersion(),
+            name: app.getName(),
+            version: app.getVersion(),
             theme,
             language,
             osTheme,
